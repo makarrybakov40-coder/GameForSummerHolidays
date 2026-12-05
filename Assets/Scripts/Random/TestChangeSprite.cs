@@ -7,7 +7,6 @@ public class TestChangeSprite : MonoBehaviour
     private Sprite _cardFace;
     [SerializeField] private SpriteRenderer CardRenderer;
     [SerializeField] private Sprite CardBack;
-    public Sprite CardFace { get { return _cardFace; } set { _cardFace = value; } }
     void Start()
     {
 

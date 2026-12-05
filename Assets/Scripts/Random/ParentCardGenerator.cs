@@ -4,11 +4,7 @@ using System.Collections.Generic;
 public class ParentCardGenerator : MonoBehaviour
 {
     [SerializeField] private CardView _cardView;
-    GameData gameData = new GameData();
-    private List<Vector3> _cardSpawn = new List<Vector3>();
-    private List<Sprite> _cardFace = new List<Sprite>();
-    public List<Sprite> CardFace { get { return _cardFace; } }
-    void Start()
+    public void Generate(List<Vector3> cardSpawn, List<CardView> cardView)
     {
         Camera cam = Camera.main;
         Vector3 worldPosition = Camera.main.transform.position;
@@ -21,22 +17,23 @@ public class ParentCardGenerator : MonoBehaviour
         {
             if (DontDestroy.cards.Count % 2 != 0 && i == 1)
             {
-                _cardSpawn.Add(worldPos);
+                cardSpawn.Add(worldPos);
             }
-            _cardSpawn.Add(worldPos + plusPos * i);
-            _cardSpawn.Add(worldPos + plusPos * -i);
+            cardSpawn.Add(worldPos + plusPos * i);
+            cardSpawn.Add(worldPos + plusPos * -i);
         }
               
         for (int i = 0; i < DontDestroy.cards.Count; i++)
         {
-            AddCardView(i, _cardSpawn[i]);
+            AddCardView(i, cardSpawn[i], cardView);
         }
     }
-    private void AddCardView(int ID, Vector3 cardSpawn)
+    private void AddCardView(int ID, Vector3 cardSpawn, List<CardView> cardView)
     {
         var view = Instantiate(_cardView, cardSpawn, Quaternion.identity);
-        _cardFace.Add(view.PlayerFace);
-        //view.CardRender(player);
+        Debug.Log(view);
         view.SetCardData(DontDestroy.cards[ID]);
+        cardView.Add(view);
+        
     }
 }

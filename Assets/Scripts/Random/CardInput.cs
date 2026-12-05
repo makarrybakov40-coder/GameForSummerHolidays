@@ -24,13 +24,13 @@ public class CardInput : MonoBehaviour
         {
             return;
         }
-        if (hit.collider.TryGetComponent(out ChangeCardSprite changeCardSprite)) 
+        if (hit.collider.TryGetComponent(out ChangeAllCards ChangeAllCards)) 
         {
-            changeCardSprite.ChangeSpriteToOriginal();
+            ChangeAllCards.ChangeSpritesToFace();
         }
-        if (hit.collider.TryGetComponent(out TestChangeSprite testChangeSprite))
+        if (hit.collider.TryGetComponent(out CardView change))
         {
-            testChangeSprite.ChangeSpriteToOriginal();
+            change.Flip();
         }
 
 
@@ -44,15 +44,9 @@ public class CardInput : MonoBehaviour
         {
             return;
         }
-        if (hit.collider.TryGetComponent(out ChangeCardSprite changeCardSprite))
+        if (hit.collider.TryGetComponent(out ChangeAllCards ChangeAllCards))
         {
-            changeCardSprite.ChangeSpriteToSmile();
+            ChangeAllCards.ChangeSpritesToBack();
         }
-        if (hit.collider.TryGetComponent(out TestChangeSprite testChangeSprite))
-        {
-            testChangeSprite.ChangeSpriteToSmile();
-        }
-
-
     }
 }

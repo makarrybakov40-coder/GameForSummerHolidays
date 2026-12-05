@@ -4,35 +4,43 @@ using UnityEngine.UI;
 
 public class CardView : MonoBehaviour
 {
-    private Sprite _sprite;
-    [SerializeField] private Sprite _playerFace;
+    [SerializeField] private Sprite _playerBack;
     [SerializeField] private SpriteRenderer _playerFaceRender;
-    public Sprite PlayerFace { get { return _playerFace; } }
-    private Player _player;
+    private Sprite _playerFace;
     private int _playerID;
-    private TestChangeSprite test;
-
-
-    private void Start()
+    private bool isCardFace;
+    private void ChangeToFace()
     {
-
-
+        isCardFace = true;
+        _playerFaceRender.sprite = _playerFace;
     }
-    public void CardRender(Player player)
+    private void ChangeToBack()
     {
-        _player = player;
-        _playerFace = player.Sprite;
-        _playerID = player.PlayerID;
-        test.ChangeValue(_playerFace);
+        isCardFace = false;
+        _playerFaceRender.sprite = _playerBack;
     }
+    public void Flip()
+    {
+        if (isCardFace == false)
+        {
+            ChangeToFace();
+        }
+        else
+        {
+            ChangeToBack();
+        }
+    }
+
+    //public void ChangeAllSprite(Sprite sprite)
+    //{
+    //    _playerFace = sprite;
+    //    _playerFaceRender.sprite = _playerFace;
+    //}
     public void SetCardData(CardData cardData)
     {
-        test = GetComponentInChildren<TestChangeSprite>();
         _playerFace = cardData.PlayerSprites;
         _playerID = cardData.PlayerID;
-        Debug.Log(_playerFace);
-        Debug.Log(_playerID);
-        test.ChangeValue(_playerFace);
+        ChangeToFace();
     }
 
 }

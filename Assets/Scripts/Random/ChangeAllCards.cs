@@ -3,23 +3,36 @@ using System.Collections.Generic;
 public class ChangeAllCards : MonoBehaviour
 {
     [SerializeField] private List<Sprite> _backSprites;
-    private List<Sprite> _faceSprites;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private List<Sprite> _faceSprites = new List<Sprite>();
+    private List<CardView> _cards;
     void Start()
     {
         for (int i = 0; i < DontDestroy.cards.Count; i++)
         {
-           SetSprites(i ,DontDestroy.cards[i]);
+           SetSprites(DontDestroy.cards[i]);
         }
     }
-
-    // Update is called once per frame
-    void Update()
+    public void ChangeSpritesToFace()
     {
-        
+        for(int i = 0; i < DontDestroy.cards.Count; i++)
+        {
+            //_cards[i].ChangeAllSprite(_faceSprites[i]);
+        }
     }
-    private void SetSprites(int ID,CardData cardData)
+    public void ChangeSpritesToBack()
     {
-        _faceSprites[ID] = cardData.PlayerSprites;
+        for (int i = 0; i < DontDestroy.cards.Count; i++)
+        {
+            //_cards[i].ChangeAllSprite(_backSprites[i]);
+        }
+    }
+    public void GetListOfCardViews(List<CardView> cards)
+    {
+        _cards = cards;
+    }
+
+    private void SetSprites(CardData cardData)
+    {
+        _faceSprites.Add(cardData.PlayerSprites);
     }
 }
