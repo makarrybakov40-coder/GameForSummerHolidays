@@ -9,6 +9,10 @@ public class CardInput : MonoBehaviour
         {
             MouseCLickAction();
         }
+        if (Input.GetMouseButtonDown(1))
+        {
+            MouseCLickAction1();
+        }
     }
 
     private void MouseCLickAction()
@@ -20,9 +24,25 @@ public class CardInput : MonoBehaviour
         {
             return;
         }
-        if (hit.collider.TryGetComponent(out ChangeSprite changeSprite)) 
+        if (hit.collider.TryGetComponent(out CardGame cardGame)) 
         {
-            changeSprite.ChangeSpriteToOriginal();
+            cardGame.ChangeSpriteToOriginal();
+        }
+
+
+    }
+    private void MouseCLickAction1()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+
+        if (hit.collider == null)
+        {
+            return;
+        }
+        if (hit.collider.TryGetComponent(out CardGame cardGame))
+        {
+            cardGame.ChangeSpriteToSmile();
         }
 
 

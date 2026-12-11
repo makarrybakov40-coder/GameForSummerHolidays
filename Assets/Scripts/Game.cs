@@ -14,7 +14,9 @@ public class Game : MonoBehaviour
     public static Game Instance { get { if (_instance == null) Debug.LogError("instance is NULL"); return _instance; } }
 
     private List<Player> _allPlayers;
-    private Player _activePlayer;    
+    private Player _activePlayer;
+    private Player _lastActivePlayer;
+    private int _lastActivePlayerID;
     [SerializeField] private PathConteiner _pathConteiner;
     [SerializeField] private SerializableDictionary<string, Sprite> _playerFeatureDictionary;
     public List<Player> AllPlayers { get { return _allPlayers.OrderBy(x => x.PlayerID).ToList(); } }
@@ -38,6 +40,7 @@ public class Game : MonoBehaviour
         PlayerUnSelect();
         _activePlayer = player;
         _activePlayer.EnableOutLine();
+        _lastActivePlayer = player;
     }
 
     public void PlayerUnSelect()
@@ -55,10 +58,10 @@ public class Game : MonoBehaviour
         return _activePlayer;
     }
 
-    public Player LastActivePlayer()
+    public int LastActivePlayer()
     {
-        Player lastActivePlayer = _activePlayer;
-        return lastActivePlayer;
+        _lastActivePlayerID = _lastActivePlayer.PlayerID;
+        return _lastActivePlayerID;
     }
 
     private void Awake()
@@ -108,4 +111,5 @@ public class Game : MonoBehaviour
         }
         gameData.SetPlayerData(x);
     }
+
 }
