@@ -30,12 +30,16 @@ public class CardView : MonoBehaviour
             ChangeToBack();
         }
     }
+    public void ChangeIsFace(bool isface)
+    {
+        isCardFace = isface;
+    }
 
-    //public void ChangeAllSprite(Sprite sprite)
-    //{
-    //    _playerFace = sprite;
-    //    _playerFaceRender.sprite = _playerFace;
-    //}
+    public void ChangeAllSprite(Sprite sprite)
+    {
+        _playerFace = sprite;
+        _playerFaceRender.sprite = _playerFace;
+    }
     public void SetCardData(CardData cardData)
     {
         _playerFace = cardData.PlayerSprites;
