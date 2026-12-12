@@ -15,13 +15,15 @@ public class ChangeAllCards : MonoBehaviour
     }
     public void ChangeSpritesToFace()
     {
-        for(int i = 0; i < DontDestroy.cards.Count; i++)
+        isCardFace = true;
+        for (int i = 0; i < DontDestroy.cards.Count; i++)
         {
             _cards[i].ChangeAllSprite(_faceSprites[i]);
         }
     }
     public void ChangeSpritesToBack()
     {
+        isCardFace = false;
         for (int i = 0; i < DontDestroy.cards.Count; i++)
         {
             _cards[i].ChangeAllSprite(_backSprites[i]);

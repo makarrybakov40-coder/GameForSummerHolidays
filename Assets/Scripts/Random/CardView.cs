@@ -37,8 +37,7 @@ public class CardView : MonoBehaviour
 
     public void ChangeAllSprite(Sprite sprite)
     {
-        _playerFace = sprite;
-        _playerFaceRender.sprite = _playerFace;
+        _playerFaceRender.sprite = sprite;
     }
     public void SetCardData(CardData cardData)
     {
