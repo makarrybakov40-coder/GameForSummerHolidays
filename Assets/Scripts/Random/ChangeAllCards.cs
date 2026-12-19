@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 public class ChangeAllCards : MonoBehaviour
 {
     [SerializeField] private List<Sprite> _backSprites;
     private List<Sprite> _faceSprites = new List<Sprite>();
     private List<CardView> _cards;
     private bool isCardFace = true;
+    private MixCards mix;
+    public bool isFace { get { return isCardFace; } }
     void Start()
     {
         for (int i = 0; i < DontDestroy.cards.Count; i++)
@@ -29,7 +32,7 @@ public class ChangeAllCards : MonoBehaviour
             _cards[i].ChangeAllSprite(_backSprites[i]);
         }
     }
-    public void Swap()
+    public async void Swap()
     {
         if(isCardFace == false)
         {
@@ -40,6 +43,11 @@ public class ChangeAllCards : MonoBehaviour
         {
             ChangeSpritesToBack();
             ChangeBool();
+            for(int i = 0; i < 20; i++)
+            {
+                mix.Mix2Cards();
+                await Task.Delay(2000);
+            }
         }
     }
     public void ChangeBool()
@@ -52,6 +60,10 @@ public class ChangeAllCards : MonoBehaviour
     public void GetListOfCardViews(List<CardView> cards)
     {
         _cards = cards;
+    }
+    public void GetMixxer(MixCards mixxer)
+    {
+        mix = mixxer;
     }
 
     private void SetSprites(CardData cardData)

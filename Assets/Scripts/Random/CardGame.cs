@@ -20,6 +20,7 @@ public class CardGame : MonoBehaviour
         cardGen.Generate(_cardSpawn, _cards);
         changeAll.GetListOfCardViews(_cards);
         mixxer.GetListOfCardViews(_cards);
+        changeAll.GetMixxer(mixxer);
     }
 
 }

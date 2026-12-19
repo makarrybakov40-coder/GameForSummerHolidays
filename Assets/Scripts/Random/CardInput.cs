@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class CardInput : MonoBehaviour
 {
-
     private void Update()
     {
         if (Input.GetMouseButtonDown(0))
@@ -27,6 +26,7 @@ public class CardInput : MonoBehaviour
         if (hit.collider.TryGetComponent(out CardView change))
         {
             change.Flip();
+            change.IsWinner();
         }
 
 
