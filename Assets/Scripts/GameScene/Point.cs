@@ -32,6 +32,7 @@ abstract public class Point : MonoBehaviour
     }
 
 
+
     private void OnMouseEnter()
     {
         if (_spriteRenderer != null)

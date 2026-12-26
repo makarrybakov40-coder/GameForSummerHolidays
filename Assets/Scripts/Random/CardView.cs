@@ -9,6 +9,7 @@ public class CardView : MonoBehaviour
     private Sprite _playerFace;
     private int _playerID;
     private bool isCardFace;
+    private bool isWinner = false;
     private void ChangeToFace()
     {
         isCardFace = true;
@@ -44,6 +45,19 @@ public class CardView : MonoBehaviour
         _playerFace = cardData.PlayerSprites;
         _playerID = cardData.PlayerID;
         ChangeToFace();
+    }
+    public void IsWinner()
+    {
+        if (_playerID == DontDestroy.lastPlayerID)
+        {
+            isWinner = true;
+            DontDestroy.isWinnerCard = isWinner;
+        }
+        else
+        {
+            isWinner = false;
+            DontDestroy.isWinnerCard = isWinner;
+        }
     }
 
 }

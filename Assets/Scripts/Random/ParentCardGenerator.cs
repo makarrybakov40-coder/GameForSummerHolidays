@@ -31,7 +31,6 @@ public class ParentCardGenerator : MonoBehaviour
     private void AddCardView(int ID, Vector3 cardSpawn, List<CardView> cardView)
     {
         var view = Instantiate(_cardView, cardSpawn, Quaternion.identity);
-        Debug.Log(view);
         view.SetCardData(DontDestroy.cards[ID]);
         cardView.Add(view);
         

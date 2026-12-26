@@ -7,4 +7,5 @@ public static class DontDestroy
     //public static List<Player> players;
     public static List<CardData> cards;
     public static int lastActiveScene;
+    public static bool isWinnerCard;
 }
