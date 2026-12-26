@@ -71,19 +71,15 @@ public class Game : MonoBehaviour
         //    Destroy(gameObject);
         //    return;
         //}
+        
+        //PlayerPrefs.DeleteAll();
         _instance = this;
         InitializeGame();
         //DontDestroyOnLoad(gameObject);
-        if (DontDestroy.lastPlayerID != -1)
+        if (DontDestroy.lastPlayerID != -1 && DontDestroy.isWinnerCard == true)
         {
-            if (SceneManager.GetActiveScene().buildIndex == 2)
-            {
-                AllPlayers[DontDestroy.lastPlayerID].IncreaseFeatureValue("1", 1);
-            }
-            if (SceneManager.GetActiveScene().buildIndex == 1)
-            {
-                AllPlayers[DontDestroy.lastPlayerID].IncreaseFeatureValue("0", 1);
-            }
+            AllPlayers[DontDestroy.lastPlayerID].IncreaseFeatureValue("хитрость", 1);
+            Debug.Log($"Winner: {_lastActivePlayerID}");
         }
     }
     private void OnApplicationQuit()

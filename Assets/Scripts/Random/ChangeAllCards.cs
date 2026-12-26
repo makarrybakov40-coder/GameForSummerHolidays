@@ -43,7 +43,7 @@ public class ChangeAllCards : MonoBehaviour
         {
             ChangeSpritesToBack();
             ChangeBool();
-            for(int i = 0; i < 20; i++)
+            for(int i = 0; i < 10; i++)
             {
                 mix.Mix2Cards();
                 await Task.Delay(2000);
